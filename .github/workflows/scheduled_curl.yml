@@ -1,0 +1,16 @@
+name: Scheduled URL Ping
+
+on:
+  schedule:
+    # Runs every 10 minutes
+    - cron: '*/10 * * * *'
+  workflow_dispatch: 
+
+jobs:
+  curl_request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Execute curl command
+        run: |
+          curl -X GET "https://chatapp-4gbn.onrender.com" \
+            -fsSL
